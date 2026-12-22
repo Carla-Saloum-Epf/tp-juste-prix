@@ -31,5 +31,8 @@ public class Jeux {
                 System.out.println("Bravo ! Vous avez trouvé " + secret + " en " + essais + " essai(s).");
             }
         }
+
+        scanner.close();
+        System.out.println("Fin de la partie.");
     }
 }
