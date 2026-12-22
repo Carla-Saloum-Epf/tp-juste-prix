@@ -4,4 +4,32 @@ import java.util.Scanner;
 public class Jeux {
     private final Random random = new Random();
     private final Scanner scanner = new Scanner(System.in);
+
+    public void lancerJustePrix() {
+        int secret = random.nextInt(100) + 1;
+        int essais = 0;
+        int proposition = -1;
+
+        System.out.println("Bienvenue au Juste Prix ! Devinez un nombre entre 1 et 100.");
+
+        while (proposition != secret) {
+            System.out.print("Votre proposition : ");
+            if (!scanner.hasNextInt()) {
+                System.out.println("Merci d'entrer un nombre entier valide.");
+                scanner.next();
+                continue;
+            }
+
+            proposition = scanner.nextInt();
+            essais++;
+
+            if (proposition < secret) {
+                System.out.println("C'est plus grand !");
+            } else if (proposition > secret) {
+                System.out.println("C'est plus petit !");
+            } else {
+                System.out.println("Bravo ! Vous avez trouvé " + secret + " en " + essais + " essai(s).");
+            }
+        }
+    }
 }
